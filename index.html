@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me SPA - Sistema de Mensajería</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Contenedor principal con Flexbox -->
+    <div class="container">
+        
+        <!-- Sección de Contactos (Sidebar) -->
+        <aside class="contacts-section">
+            
+            <!-- Estado del usuario -->
+            <div class="user-status">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatarContainer">
+                        <img src="" alt="Maria" id="userAvatar">
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userName">Maria</h3>
+                        <p class="status-text">Activa ahora</p>
+                    </div>
+                </div>
+                <div class="user-icons">
+                    <button class="icon-btn" title="Mensajes">
+                        <i class="far fa-comment"></i>
+                    </button>
+                    <button class="icon-btn" title="Menú">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botón Nuevo Chat -->
+            <div class="new-chat-section">
+                <button class="btn-new-chat" id="btnNewChat">
+                    <i class="fas fa-plus"></i> Nuevo Chat
+                </button>
+            </div>
+
+            <!-- Lista de Contactos -->
+            <div class="contacts-list" id="contactsList">
+                <!-- Los contactos se generarán dinámicamente -->
+            </div>
+        </aside>
+
+        <!-- Sección Principal -->
+        <main class="main-section">
+            <div class="empty-state">
+                <div class="empty-state-content">
+                    <div class="logo-container" id="logoContainer">
+                        <!-- El logo se cargará dinámicamente -->
+                    </div>
+                    <h1>Comienza el Nertworking</h1>
+                    <p>Presiona el botón <strong>"Nuevo chat"</strong> para comenzar a crear nuevas</p>
+                    <p>redes de contacto para tu empresa o emprendimiento.</p>
+                </div>
+            </div>
+
+            <!-- Chat activo (oculto inicialmente) -->
+            <div class="chat-active" id="chatActive" style="display: none;">
+                <div class="chat-header">
+                    <div class="chat-contact-info">
+                        <div>
+                            <h3 id="activeChatName"></h3>
+                            <p class="chat-status">En línea</p>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="icon-btn"><i class="fas fa-search"></i></button>
+                        <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Los mensajes se generarán dinámicamente -->
+                </div>
+
+                <div class="chat-input">
+                    <button class="icon-btn"><i class="far fa-smile"></i></button>
+                    <button class="icon-btn"><i class="fas fa-paperclip"></i></button>
+                    <input type="text" placeholder="Escribe un mensaje..." id="messageInput">
+                    <button class="btn-send" id="btnSend"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

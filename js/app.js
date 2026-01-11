@@ -1,9 +1,11 @@
-// Base de datos simulada de contactos
+// ========================================
+// BASE DE DATOS DE CONTACTOS
+// ========================================
 const contactsData = [
     {
         id: 1,
         name: 'Juanita',
-        message: 'At vero eos et accusa',
+        message: 'Perfecto, nos vemos mañana',
         avatar: null,
         time: '10:30',
         online: true
@@ -11,7 +13,7 @@ const contactsData = [
     {
         id: 2,
         name: 'Alberto',
-        message: 'blanditis praesentium',
+        message: 'Excelente presentación',
         avatar: null,
         time: '09:15',
         online: true
@@ -19,7 +21,7 @@ const contactsData = [
     {
         id: 3,
         name: 'Ignacio',
-        message: 'officis debitis aut',
+        message: 'Revisa los documentos',
         avatar: null,
         time: 'Ayer',
         online: false
@@ -27,7 +29,7 @@ const contactsData = [
     {
         id: 4,
         name: 'Cristian',
-        message: 'Nam libero tempore',
+        message: 'Gracias por tu ayuda',
         avatar: null,
         time: 'Ayer',
         online: false
@@ -35,7 +37,7 @@ const contactsData = [
     {
         id: 5,
         name: 'María José',
-        message: 'impedit quo minus id',
+        message: '¿Cómo va el proyecto?',
         avatar: null,
         time: '2/1',
         online: true
@@ -43,7 +45,7 @@ const contactsData = [
     {
         id: 6,
         name: 'Gonzalo',
-        message: 'At vero eos et accusa',
+        message: 'Hablamos más tarde',
         avatar: null,
         time: '1/1',
         online: false
@@ -51,7 +53,7 @@ const contactsData = [
     {
         id: 7,
         name: 'Juan Pablo',
-        message: 'necessitatibus saepe',
+        message: 'Todo listo para la reunión',
         avatar: null,
         time: '28/12',
         online: false
@@ -59,7 +61,7 @@ const contactsData = [
     {
         id: 8,
         name: 'Magdalena',
-        message: 'ut et voluptates',
+        message: 'Muchas gracias por todo',
         avatar: null,
         time: '20/12',
         online: false
@@ -67,7 +69,7 @@ const contactsData = [
 ];
 
 // ========================================
-// CONFIGURACIÓN - AQUÍ ESTÁN LAS IMÁGENES
+// CONFIGURACIÓN (AQUÍ VAN LAS IMÁGENES)
 // ========================================
 const CONFIG = {
     imagesPath: 'assets/images/',
@@ -83,7 +85,6 @@ const CONFIG = {
         src: 'hand.png'
     },
     
-    // ✅ ESTA ES LA CLAVE - contactsWithImages
     contactsWithImages: {
         'Juanita': 'juanita.jpg',
         'Alberto': 'alberto.jpg',
@@ -96,152 +97,58 @@ const CONFIG = {
     }
 };
 
-// Función helper para obtener ruta completa de imagen
-function getImagePath(filename) {
-    if (!filename) return null;
-    return CONFIG.imagesPath + filename;
-}
-
-// Aplicar imágenes de configuración a contactos si existen
-function applyContactImages() {
-    if (typeof CONFIG !== 'undefined' && CONFIG.contactsWithImages) {
-        contactsData.forEach(contact => {
-            if (CONFIG.contactsWithImages[contact.name]) {
-                contact.avatar = getImagePath(CONFIG.contactsWithImages[contact.name]);
-            }
-        });
-    }
-}
-
-// Base de datos simulada de mensajes por contacto
+// ========================================
+// MENSAJES DEL CHAT
+// ========================================
 const messagesData = {
     1: [
         { text: 'Hola! ¿Cómo estás?', sent: false, time: '10:25' },
         { text: 'Muy bien, gracias! ¿Y tú?', sent: true, time: '10:26' },
-        { text: 'At vero eos et accusa', sent: false, time: '10:30' }
+        { text: 'Perfecto, nos vemos mañana', sent: false, time: '10:30' }
     ],
     2: [
         { text: 'Buenos días Alberto', sent: true, time: '09:10' },
-        { text: 'blanditis praesentium', sent: false, time: '09:15' }
+        { text: 'Buenos días! La presentación quedó muy bien', sent: false, time: '09:12' },
+        { text: 'Excelente presentación', sent: false, time: '09:15' }
     ],
     3: [
         { text: 'Ignacio, necesito hablar contigo', sent: true, time: 'Ayer' },
-        { text: 'officis debitis aut', sent: false, time: 'Ayer' }
+        { text: 'Claro, dime', sent: false, time: 'Ayer' },
+        { text: 'Revisa los documentos que te envié', sent: true, time: 'Ayer' }
     ],
     4: [
         { text: 'Cristian, ¿tienes tiempo?', sent: true, time: 'Ayer' },
-        { text: 'Nam libero tempore', sent: false, time: 'Ayer' }
+        { text: 'Sí, dime', sent: false, time: 'Ayer' },
+        { text: 'Gracias por tu ayuda', sent: false, time: 'Ayer' }
     ],
     5: [
         { text: '¿Cómo va el proyecto?', sent: true, time: '2/1' },
-        { text: 'impedit quo minus id', sent: false, time: '2/1' }
+        { text: 'Va muy bien, casi terminado', sent: false, time: '2/1' }
     ],
     6: [
         { text: 'Gonzalo, ¿nos vemos mañana?', sent: true, time: '1/1' },
-        { text: 'At vero eos et accusa', sent: false, time: '1/1' }
+        { text: 'Hablamos más tarde para coordinar', sent: false, time: '1/1' }
     ],
     7: [
         { text: 'Juan Pablo, revisa el documento', sent: true, time: '28/12' },
-        { text: 'necessitatibus saepe', sent: false, time: '28/12' }
+        { text: 'Todo listo para la reunión', sent: false, time: '28/12' }
     ],
     8: [
         { text: 'Magdalena, gracias por tu ayuda', sent: true, time: '20/12' },
-        { text: 'ut et voluptates', sent: false, time: '20/12' }
+        { text: 'Muchas gracias por todo', sent: false, time: '20/12' }
     ]
 };
 
-// Estado de la aplicación
+// ========================================
+// VARIABLES GLOBALES
+// ========================================
 let currentContactId = null;
+let contactsList, btnNewChat, emptyState, chatActive;
+let chatMessages, messageInput, btnSend, activeChatName;
 
-// Elementos del DOM
-let contactsList;
-let btnNewChat;
-let emptyState;
-let chatActive;
-let chatMessages;
-let messageInput;
-let btnSend;
-let activeChatName;
-
-// Inicializar elementos del DOM
-function initDOMElements() {
-    contactsList = document.getElementById('contactsList');
-    btnNewChat = document.getElementById('btnNewChat');
-    emptyState = document.querySelector('.empty-state');
-    chatActive = document.getElementById('chatActive');
-    chatMessages = document.getElementById('chatMessages');
-    messageInput = document.getElementById('messageInput');
-    btnSend = document.getElementById('btnSend');
-    activeChatName = document.getElementById('activeChatName');
-}
-
-// Inicializar logo según configuración
-function initLogo() {
-    const logoContainer = document.getElementById('logoContainer');
-    if (!logoContainer) return;
-    
-    if (CONFIG.logo.type === 'image' && CONFIG.logo.src) {
-        const img = document.createElement('img');
-        img.src = getImagePath(CONFIG.logo.src);
-        img.alt = 'Logo';
-        img.className = 'logo-image';
-        
-        img.onerror = function() {
-            this.remove();
-            const icon = document.createElement('i');
-            icon.className = 'fas fa-handshake';
-            logoContainer.appendChild(icon);
-        };
-        
-        logoContainer.appendChild(img);
-    } else {
-        const icon = document.createElement('i');
-        icon.className = CONFIG.logo.icon || 'fas fa-handshake';
-        logoContainer.appendChild(icon);
-    }
-}
-
-// Inicializar avatar del usuario según configuración
-function initUserAvatar() {
-    const userAvatar = document.getElementById('userAvatar');
-    const userAvatarContainer = document.getElementById('userAvatarContainer');
-    const userName = document.getElementById('userName');
-    
-    if (!userAvatar || !userAvatarContainer) return;
-    
-    if (userName) {
-        userName.textContent = CONFIG.currentUser.name;
-    }
-    
-    if (CONFIG.currentUser.avatar) {
-        userAvatar.src = getImagePath(CONFIG.currentUser.avatar);
-        userAvatar.style.display = 'block';
-        
-        userAvatar.onerror = function() {
-            this.style.display = 'none';
-            userAvatarContainer.style.background = getAvatarColor(CONFIG.currentUser.name);
-            userAvatarContainer.style.display = 'flex';
-            userAvatarContainer.style.alignItems = 'center';
-            userAvatarContainer.style.justifyContent = 'center';
-            userAvatarContainer.style.color = 'white';
-            userAvatarContainer.style.fontWeight = 'bold';
-            userAvatarContainer.style.fontSize = '18px';
-            userAvatarContainer.textContent = getInitials(CONFIG.currentUser.name);
-        };
-    } else {
-        userAvatar.style.display = 'none';
-        userAvatarContainer.style.background = getAvatarColor(CONFIG.currentUser.name);
-        userAvatarContainer.style.display = 'flex';
-        userAvatarContainer.style.alignItems = 'center';
-        userAvatarContainer.style.justifyContent = 'center';
-        userAvatarContainer.style.color = 'white';
-        userAvatarContainer.style.fontWeight = 'bold';
-        userAvatarContainer.style.fontSize = '18px';
-        userAvatarContainer.textContent = getInitials(CONFIG.currentUser.name);
-    }
-}
-
-// Funciones auxiliares
+// ========================================
+// FUNCIONES AUXILIARES
+// ========================================
 function getInitials(name) {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
 }
@@ -257,33 +164,134 @@ function getAvatarColor(name) {
         'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
         'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)'
     ];
-    const index = name.charCodeAt(0) % colors.length;
-    return colors[index];
+    return colors[name.charCodeAt(0) % colors.length];
 }
 
-// Crear avatar con iniciales
+function getImagePath(filename) {
+    if (!filename) return null;
+    return CONFIG.imagesPath + filename;
+}
+
 function createAvatarWithInitials(container, name) {
     const avatarDiv = document.createElement('div');
     avatarDiv.className = 'temp-avatar';
-    avatarDiv.style.width = '40px';
-    avatarDiv.style.height = '40px';
-    avatarDiv.style.borderRadius = '50%';
-    avatarDiv.style.background = getAvatarColor(name);
-    avatarDiv.style.display = 'flex';
-    avatarDiv.style.alignItems = 'center';
-    avatarDiv.style.justifyContent = 'center';
-    avatarDiv.style.color = 'white';
-    avatarDiv.style.fontWeight = 'bold';
-    avatarDiv.style.fontSize = '16px';
+    avatarDiv.style.cssText = `
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: ${getAvatarColor(name)};
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+    `;
     avatarDiv.textContent = getInitials(name);
-    
     container.insertBefore(avatarDiv, container.firstChild);
 }
 
-// Renderizar lista de contactos
+// ========================================
+// APLICAR IMÁGENES A CONTACTOS
+// ========================================
+function applyContactImages() {
+    if (CONFIG.contactsWithImages) {
+        contactsData.forEach(contact => {
+            if (CONFIG.contactsWithImages[contact.name]) {
+                contact.avatar = getImagePath(CONFIG.contactsWithImages[contact.name]);
+            }
+        });
+    }
+}
+
+// ========================================
+// INICIALIZAR DOM
+// ========================================
+function initDOMElements() {
+    contactsList = document.getElementById('contactsList');
+    btnNewChat = document.getElementById('btnNewChat');
+    emptyState = document.querySelector('.empty-state');
+    chatActive = document.getElementById('chatActive');
+    chatMessages = document.getElementById('chatMessages');
+    messageInput = document.getElementById('messageInput');
+    btnSend = document.getElementById('btnSend');
+    activeChatName = document.getElementById('activeChatName');
+}
+
+// ========================================
+// INICIALIZAR LOGO
+// ========================================
+function initLogo() {
+    const logoContainer = document.getElementById('logoContainer');
+    if (!logoContainer) return;
+    
+    if (CONFIG.logo.type === 'image' && CONFIG.logo.src) {
+        const img = document.createElement('img');
+        img.src = getImagePath(CONFIG.logo.src);
+        img.alt = 'Logo';
+        img.className = 'logo-image';
+        img.onerror = () => {
+            img.remove();
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-handshake';
+            logoContainer.appendChild(icon);
+        };
+        logoContainer.appendChild(img);
+    } else {
+        const icon = document.createElement('i');
+        icon.className = 'fas fa-handshake';
+        logoContainer.appendChild(icon);
+    }
+}
+
+// ========================================
+// INICIALIZAR AVATAR USUARIO
+// ========================================
+function initUserAvatar() {
+    const userAvatar = document.getElementById('userAvatar');
+    const userAvatarContainer = document.getElementById('userAvatarContainer');
+    const userName = document.getElementById('userName');
+    
+    if (!userAvatar || !userAvatarContainer) return;
+    
+    if (userName) userName.textContent = CONFIG.currentUser.name;
+    
+    if (CONFIG.currentUser.avatar) {
+        userAvatar.src = getImagePath(CONFIG.currentUser.avatar);
+        userAvatar.style.display = 'block';
+        userAvatar.onerror = () => {
+            userAvatar.style.display = 'none';
+            userAvatarContainer.style.cssText = `
+                background: ${getAvatarColor(CONFIG.currentUser.name)};
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+            `;
+            userAvatarContainer.textContent = getInitials(CONFIG.currentUser.name);
+        };
+    } else {
+        userAvatar.style.display = 'none';
+        userAvatarContainer.style.cssText = `
+            background: ${getAvatarColor(CONFIG.currentUser.name)};
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        `;
+        userAvatarContainer.textContent = getInitials(CONFIG.currentUser.name);
+    }
+}
+
+// ========================================
+// RENDERIZAR CONTACTOS
+// ========================================
 function renderContacts() {
     if (!contactsList) return;
-    
     contactsList.innerHTML = '';
     
     contactsData.forEach(contact => {
@@ -306,17 +314,10 @@ function renderContacts() {
         
         const contentDiv = document.createElement('div');
         contentDiv.className = 'contact-content';
-        
-        const nameDiv = document.createElement('div');
-        nameDiv.className = 'contact-name';
-        nameDiv.textContent = contact.name;
-        
-        const messageDiv = document.createElement('div');
-        messageDiv.className = 'contact-message';
-        messageDiv.textContent = contact.message;
-        
-        contentDiv.appendChild(nameDiv);
-        contentDiv.appendChild(messageDiv);
+        contentDiv.innerHTML = `
+            <div class="contact-name">${contact.name}</div>
+            <div class="contact-message">${contact.message}</div>
+        `;
         
         const timeDiv = document.createElement('div');
         timeDiv.className = 'contact-time';
@@ -325,90 +326,75 @@ function renderContacts() {
         contactItem.appendChild(avatarDiv);
         contactItem.appendChild(contentDiv);
         contactItem.appendChild(timeDiv);
-        
         contactItem.addEventListener('click', () => openChat(contact.id));
         
         contactsList.appendChild(contactItem);
     });
 }
 
-// Abrir chat con un contacto
+// ========================================
+// ABRIR CHAT
+// ========================================
 function openChat(contactId) {
     if (!emptyState || !chatActive || !activeChatName) return;
     
     currentContactId = contactId;
     const contact = contactsData.find(c => c.id === contactId);
-    
     if (!contact) return;
     
     emptyState.style.display = 'none';
     chatActive.style.display = 'flex';
-    
     activeChatName.textContent = contact.name;
     
     const chatContactInfo = document.querySelector('.chat-contact-info');
-    if (!chatContactInfo) return;
-    
-    const oldAvatar = chatContactInfo.querySelector('img, .temp-avatar');
-    if (oldAvatar) {
-        oldAvatar.remove();
-    }
-    
-    if (contact.avatar) {
-        const img = document.createElement('img');
-        img.src = contact.avatar;
-        img.alt = contact.name;
-        img.style.width = '40px';
-        img.style.height = '40px';
-        img.style.borderRadius = '50%';
-        img.style.objectFit = 'cover';
+    if (chatContactInfo) {
+        const oldAvatar = chatContactInfo.querySelector('img, .temp-avatar');
+        if (oldAvatar) oldAvatar.remove();
         
-        img.onerror = function() {
-            this.remove();
+        if (contact.avatar) {
+            const img = document.createElement('img');
+            img.src = contact.avatar;
+            img.alt = contact.name;
+            img.style.cssText = 'width:40px;height:40px;border-radius:50%;object-fit:cover;';
+            img.onerror = () => {
+                img.remove();
+                createAvatarWithInitials(chatContactInfo, contact.name);
+            };
+            chatContactInfo.insertBefore(img, chatContactInfo.firstChild);
+        } else {
             createAvatarWithInitials(chatContactInfo, contact.name);
-        };
-        
-        chatContactInfo.insertBefore(img, chatContactInfo.firstChild);
-    } else {
-        createAvatarWithInitials(chatContactInfo, contact.name);
+        }
     }
     
-    document.querySelectorAll('.contact-item').forEach(item => {
-        item.classList.remove('active');
-    });
+    document.querySelectorAll('.contact-item').forEach(item => item.classList.remove('active'));
     document.querySelector(`[data-contact-id="${contactId}"]`)?.classList.add('active');
     
     renderMessages(contactId);
     scrollToBottom();
 }
 
-// Renderizar mensajes del chat
+// ========================================
+// RENDERIZAR MENSAJES
+// ========================================
 function renderMessages(contactId) {
     if (!chatMessages) return;
-    
     chatMessages.innerHTML = '';
-    const messages = messagesData[contactId] || [];
     
+    const messages = messagesData[contactId] || [];
     messages.forEach(msg => {
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${msg.sent ? 'sent' : 'received'}`;
-        
-        const textDiv = document.createElement('div');
-        textDiv.className = 'message-text';
-        textDiv.textContent = msg.text;
-        
-        const timeDiv = document.createElement('div');
-        timeDiv.className = 'message-time';
-        timeDiv.textContent = msg.time;
-        
-        messageDiv.appendChild(textDiv);
-        messageDiv.appendChild(timeDiv);
-        
+        messageDiv.innerHTML = `
+            <div class="message-text">${msg.text}</div>
+            <div class="message-time">${msg.time}</div>
+        `;
         chatMessages.appendChild(messageDiv);
     });
 }
 
-// Enviar mensaje
+// ========================================
+// ENVIAR MENSAJE
+// ========================================
 function sendMessage() {
     if (!currentContactId || !messageInput || !messageInput.value.trim()) return;
     
@@ -416,15 +402,9 @@ function sendMessage() {
     const now = new Date();
     const time = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
     
-    if (!messagesData[currentContactId]) {
-        messagesData[currentContactId] = [];
-    }
+    if (!messagesData[currentContactId]) messagesData[currentContactId] = [];
     
-    messagesData[currentContactId].push({
-        text: messageText,
-        sent: true,
-        time: time
-    });
+    messagesData[currentContactId].push({ text: messageText, sent: true, time });
     
     const contact = contactsData.find(c => c.id === currentContactId);
     if (contact) {
@@ -434,38 +414,21 @@ function sendMessage() {
     
     renderMessages(currentContactId);
     renderContacts();
-    
     messageInput.value = '';
     scrollToBottom();
     
-    setTimeout(() => {
-        simulateResponse();
-    }, 2000);
+    setTimeout(simulateResponse, 2000);
 }
 
-// Simular respuesta automática
 function simulateResponse() {
     if (!currentContactId) return;
     
-    const responses = [
-        '¡Claro que sí!',
-        'Perfecto, muchas gracias',
-        'Entendido',
-        'Ok, lo revisaré',
-        'Excelente idea',
-        'De acuerdo',
-        'Lo vemos mañana entonces'
-    ];
-    
+    const responses = ['¡Claro que sí!', 'Perfecto, muchas gracias', 'Entendido', 'Ok, lo revisaré'];
     const randomResponse = responses[Math.floor(Math.random() * responses.length)];
     const now = new Date();
     const time = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
     
-    messagesData[currentContactId].push({
-        text: randomResponse,
-        sent: false,
-        time: time
-    });
+    messagesData[currentContactId].push({ text: randomResponse, sent: false, time });
     
     const contact = contactsData.find(c => c.id === currentContactId);
     if (contact) {
@@ -478,16 +441,15 @@ function simulateResponse() {
     scrollToBottom();
 }
 
-// Scroll al final del chat
 function scrollToBottom() {
-    if (!chatMessages) return;
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-// Evento: Botón Nuevo Chat
+// ========================================
+// EVENTOS
+// ========================================
 function initNewChatButton() {
     if (!btnNewChat) return;
-    
     btnNewChat.addEventListener('click', () => {
         const name = prompt('Ingresa el nombre del nuevo contacto:');
         if (!name || !name.trim()) return;
@@ -503,60 +465,69 @@ function initNewChatButton() {
         
         contactsData.unshift(newContact);
         messagesData[newContact.id] = [];
-        
         renderContacts();
         openChat(newContact.id);
     });
 }
 
-// Evento: Enviar mensaje
 function initSendButton() {
-    if (!btnSend) return;
-    btnSend.addEventListener('click', sendMessage);
+    if (btnSend) btnSend.addEventListener('click', sendMessage);
 }
 
-// Evento: Enter para enviar mensaje
 function initMessageInput() {
-    if (!messageInput) return;
-    
-    messageInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            sendMessage();
-        }
-    });
-}
-
-// Funcionalidad del menú móvil
-function initMobileMenu() {
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileOverlay = document.getElementById('mobileOverlay');
-    const contactsSection = document.getElementById('contactsSection');
-    
-    if (!mobileMenuBtn || !mobileOverlay || !contactsSection) return;
-    
-    mobileMenuBtn.addEventListener('click', () => {
-        contactsSection.classList.add('mobile-visible');
-        mobileOverlay.classList.add('active');
-    });
-    
-    mobileOverlay.addEventListener('click', () => {
-        contactsSection.classList.remove('mobile-visible');
-        mobileOverlay.classList.remove('active');
-    });
-    
-    if (window.innerWidth <= 768 && contactsList) {
-        contactsList.addEventListener('click', (e) => {
-            if (e.target.closest('.contact-item')) {
-                setTimeout(() => {
-                    contactsSection.classList.remove('mobile-visible');
-                    mobileOverlay.classList.remove('active');
-                }, 300);
-            }
+    if (messageInput) {
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
         });
     }
 }
 
-// Inicializar aplicación
+function initMobileMenu() {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const contactsSection = document.getElementById('contactsSection');
+    const backBtn = document.getElementById('backBtn');
+    
+    if (mobileMenuBtn && mobileOverlay && contactsSection) {
+        mobileMenuBtn.addEventListener('click', () => {
+            contactsSection.classList.add('mobile-visible');
+            mobileOverlay.classList.add('active');
+        });
+        
+        mobileOverlay.addEventListener('click', () => {
+            contactsSection.classList.remove('mobile-visible');
+            mobileOverlay.classList.remove('active');
+        });
+        
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                if (chatActive && emptyState) {
+                    chatActive.style.display = 'none';
+                    emptyState.style.display = 'flex';
+                    currentContactId = null;
+                    document.querySelectorAll('.contact-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            });
+        }
+        
+        if (window.innerWidth <= 768 && contactsList) {
+            contactsList.addEventListener('click', (e) => {
+                if (e.target.closest('.contact-item')) {
+                    setTimeout(() => {
+                        contactsSection.classList.remove('mobile-visible');
+                        mobileOverlay.classList.remove('active');
+                    }, 300);
+                }
+            });
+        }
+    }
+}
+
+// ========================================
+// INICIALIZAR TODO
+// ========================================
 document.addEventListener('DOMContentLoaded', () => {
     applyContactImages();
     initDOMElements();

@@ -11,11 +11,6 @@
     <!-- Contenedor principal con Flexbox -->
     <div class="container">
         
-        <!-- Botón menú móvil (hamburguesa) -->
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
-            <i class="fas fa-bars"></i>
-        </button>
-        
         <!-- Overlay para cerrar menú en móvil -->
         <div class="mobile-overlay" id="mobileOverlay"></div>
         
@@ -56,6 +51,11 @@
             </div>
         </aside>
 
+        <!-- Botón menú móvil (hamburguesa) - Después del sidebar -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
         <!-- Sección Principal -->
         <main class="main-section">
             <div class="empty-state">
@@ -72,10 +72,16 @@
             <!-- Chat activo (oculto inicialmente) -->
             <div class="chat-active" id="chatActive" style="display: none;">
                 <div class="chat-header">
-                    <div class="chat-contact-info">
-                        <div>
-                            <h3 id="activeChatName"></h3>
-                            <p class="chat-status">En línea</p>
+                    <div class="chat-header-left">
+                        <!-- Botón volver (solo visible en móvil) -->
+                        <button class="back-btn" id="backBtn">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="chat-contact-info">
+                            <div>
+                                <h3 id="activeChatName"></h3>
+                                <p class="chat-status">En línea</p>
+                            </div>
                         </div>
                     </div>
                     <div class="chat-actions">

@@ -4,7 +4,7 @@ const contactsData = [
         id: 1,
         name: 'Juanita',
         message: 'At vero eos et accusa',
-        avatar: null, // Usará iniciales con gradiente
+        avatar: null,
         time: '10:30',
         online: true
     },
@@ -66,19 +66,25 @@ const contactsData = [
     }
 ];
 
-// Configuración de imágenes (Opción 1: assets/images/)
+// ========================================
+// CONFIGURACIÓN - AQUÍ ESTÁN LAS IMÁGENES
+// ========================================
 const CONFIG = {
     imagesPath: 'assets/images/',
+    
     currentUser: {
         name: 'Maria',
         avatar: 'maria.jpg',
         status: 'Activa ahora'
     },
+    
     logo: {
-        type: 'image', // 'image' o 'icon'
+        type: 'image',
         src: 'hand.png'
     },
-      contactsWithImages: {
+    
+    // ✅ ESTA ES LA CLAVE - contactsWithImages
+    contactsWithImages: {
         'Juanita': 'juanita.jpg',
         'Alberto': 'alberto.jpg',
         'Ignacio': 'ignacio.jpg',
@@ -86,10 +92,10 @@ const CONFIG = {
         'María José': 'maria-jose.jpg',
         'Gonzalo': 'gonzalo.jpg',
         'Juan Pablo': 'juan-pablo.jpg',
-        'Magdalena': 'magdalena.jpg',
-        'Martin':'perfil-martin.jpg'
+        'Magdalena': 'magdalena.jpg'
     }
 };
+
 // Función helper para obtener ruta completa de imagen
 function getImagePath(filename) {
     if (!filename) return null;
@@ -175,13 +181,11 @@ function initLogo() {
     if (!logoContainer) return;
     
     if (CONFIG.logo.type === 'image' && CONFIG.logo.src) {
-        // Usar imagen
         const img = document.createElement('img');
         img.src = getImagePath(CONFIG.logo.src);
         img.alt = 'Logo';
         img.className = 'logo-image';
         
-        // Fallback si la imagen no carga
         img.onerror = function() {
             this.remove();
             const icon = document.createElement('i');
@@ -191,7 +195,6 @@ function initLogo() {
         
         logoContainer.appendChild(img);
     } else {
-        // Usar icono de Font Awesome
         const icon = document.createElement('i');
         icon.className = CONFIG.logo.icon || 'fas fa-handshake';
         logoContainer.appendChild(icon);
@@ -206,17 +209,14 @@ function initUserAvatar() {
     
     if (!userAvatar || !userAvatarContainer) return;
     
-    // Actualizar nombre
     if (userName) {
         userName.textContent = CONFIG.currentUser.name;
     }
     
     if (CONFIG.currentUser.avatar) {
-        // Intentar cargar imagen
         userAvatar.src = getImagePath(CONFIG.currentUser.avatar);
         userAvatar.style.display = 'block';
         
-        // Fallback si la imagen no carga
         userAvatar.onerror = function() {
             this.style.display = 'none';
             userAvatarContainer.style.background = getAvatarColor(CONFIG.currentUser.name);
@@ -229,7 +229,6 @@ function initUserAvatar() {
             userAvatarContainer.textContent = getInitials(CONFIG.currentUser.name);
         };
     } else {
-        // Usar iniciales directamente
         userAvatar.style.display = 'none';
         userAvatarContainer.style.background = getAvatarColor(CONFIG.currentUser.name);
         userAvatarContainer.style.display = 'flex';
@@ -327,7 +326,6 @@ function renderContacts() {
         contactItem.appendChild(contentDiv);
         contactItem.appendChild(timeDiv);
         
-        // Event listener para abrir chat
         contactItem.addEventListener('click', () => openChat(contact.id));
         
         contactsList.appendChild(contactItem);
@@ -343,25 +341,20 @@ function openChat(contactId) {
     
     if (!contact) return;
     
-    // Ocultar estado vacío y mostrar chat
     emptyState.style.display = 'none';
     chatActive.style.display = 'flex';
     
-    // Actualizar información del chat activo
     activeChatName.textContent = contact.name;
     
-    // Limpiar el contenedor del avatar
     const chatContactInfo = document.querySelector('.chat-contact-info');
     if (!chatContactInfo) return;
     
-    // Limpiar avatar anterior
     const oldAvatar = chatContactInfo.querySelector('img, .temp-avatar');
     if (oldAvatar) {
         oldAvatar.remove();
     }
     
     if (contact.avatar) {
-        // Tiene imagen configurada - intentar cargarla
         const img = document.createElement('img');
         img.src = contact.avatar;
         img.alt = contact.name;
@@ -370,7 +363,6 @@ function openChat(contactId) {
         img.style.borderRadius = '50%';
         img.style.objectFit = 'cover';
         
-        // Fallback si la imagen no carga
         img.onerror = function() {
             this.remove();
             createAvatarWithInitials(chatContactInfo, contact.name);
@@ -378,20 +370,15 @@ function openChat(contactId) {
         
         chatContactInfo.insertBefore(img, chatContactInfo.firstChild);
     } else {
-        // No tiene imagen - usar iniciales
         createAvatarWithInitials(chatContactInfo, contact.name);
     }
     
-    // Marcar contacto como activo
     document.querySelectorAll('.contact-item').forEach(item => {
         item.classList.remove('active');
     });
-    document.querySelector(`[data-contact-id="${contactId}"]`).classList.add('active');
+    document.querySelector(`[data-contact-id="${contactId}"]`)?.classList.add('active');
     
-    // Renderizar mensajes
     renderMessages(contactId);
-    
-    // Hacer scroll al final
     scrollToBottom();
 }
 
@@ -429,7 +416,6 @@ function sendMessage() {
     const now = new Date();
     const time = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
     
-    // Agregar mensaje a la base de datos
     if (!messagesData[currentContactId]) {
         messagesData[currentContactId] = [];
     }
@@ -440,24 +426,18 @@ function sendMessage() {
         time: time
     });
     
-    // Actualizar último mensaje en la lista de contactos
     const contact = contactsData.find(c => c.id === currentContactId);
     if (contact) {
         contact.message = messageText;
         contact.time = time;
     }
     
-    // Renderizar mensajes actualizados
     renderMessages(currentContactId);
     renderContacts();
     
-    // Limpiar input
     messageInput.value = '';
-    
-    // Scroll al final
     scrollToBottom();
     
-    // Simular respuesta automática después de 2 segundos
     setTimeout(() => {
         simulateResponse();
     }, 2000);
@@ -487,7 +467,6 @@ function simulateResponse() {
         time: time
     });
     
-    // Actualizar último mensaje en contacto
     const contact = contactsData.find(c => c.id === currentContactId);
     if (contact) {
         contact.message = randomResponse;
@@ -547,28 +526,45 @@ function initMessageInput() {
     });
 }
 
+// Funcionalidad del menú móvil
+function initMobileMenu() {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const contactsSection = document.getElementById('contactsSection');
+    
+    if (!mobileMenuBtn || !mobileOverlay || !contactsSection) return;
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        contactsSection.classList.add('mobile-visible');
+        mobileOverlay.classList.add('active');
+    });
+    
+    mobileOverlay.addEventListener('click', () => {
+        contactsSection.classList.remove('mobile-visible');
+        mobileOverlay.classList.remove('active');
+    });
+    
+    if (window.innerWidth <= 768 && contactsList) {
+        contactsList.addEventListener('click', (e) => {
+            if (e.target.closest('.contact-item')) {
+                setTimeout(() => {
+                    contactsSection.classList.remove('mobile-visible');
+                    mobileOverlay.classList.remove('active');
+                }, 300);
+            }
+        });
+    }
+}
+
 // Inicializar aplicación
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Aplicar configuración de imágenes
     applyContactImages();
-    
-    // 2. Inicializar elementos del DOM
     initDOMElements();
-    
-    // 3. Inicializar logo según configuración
     initLogo();
-    
-    // 4. Inicializar avatar del usuario según configuración
     initUserAvatar();
-    
-    // 5. Renderizar contactos
     renderContacts();
-    
-    // 6. Inicializar eventos
     initNewChatButton();
     initSendButton();
     initMessageInput();
-    
-    // 7. Abrir primer chat automáticamente (opcional)
-    // openChat(1);
+    initMobileMenu();
 });
